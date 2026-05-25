@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Blinkit Data Analysis Dashboard — Sales, KPIs, Category & Outlet Performance by Ganesh Reddy"/>
+  <title>Blinkit Analytics Dashboard | Ganesh Reddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <span class="brand-name">Blinkit</span>
+        <span class="brand-sub">Analytics</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview"     class="nav-item active" data-section="overview">
+        <span class="nav-icon">📊</span> Overview
+      </a>
+      <a href="#sales"        class="nav-item" data-section="sales">
+        <span class="nav-icon">💰</span> Sales
+      </a>
+      <a href="#categories"   class="nav-item" data-section="categories">
+        <span class="nav-icon">🏷️</span> Categories
+      </a>
+      <a href="#outlets"      class="nav-item" data-section="outlets">
+        <span class="nav-icon">🏪</span> Outlets
+      </a>
+      <a href="#ratings"      class="nav-item" data-section="ratings">
+        <span class="nav-icon">⭐</span> Ratings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://github.com/ganesh30651/blink-it-Data-Analysis" target="_blank" class="sidebar-github">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+      <p class="sidebar-credit">By <strong>Ganesh Reddy</strong></p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menu-btn" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <h1 class="page-title">Blinkit Data Analysis</h1>
+          <p class="page-sub">Quick-Commerce Sales &amp; Performance Dashboard</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="filter-group">
+          <label>Outlet Size</label>
+          <select id="filter-outlet-size" onchange="applyFilters()">
+            <option value="all">All Sizes</option>
+            <option value="Small">Small</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Fat Content</label>
+          <select id="filter-fat" onchange="applyFilters()">
+            <option value="all">All</option>
+            <option value="Low Fat">Low Fat</option>
+            <option value="Regular">Regular</option>
+          </select>
+        </div>
+        <div class="topbar-date">
+          <span class="date-badge">📅 2011 – 2022</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- KPI Row -->
+      <section class="kpi-row" id="overview">
+        <div class="kpi-card" id="kpi-sales">
+          <div class="kpi-icon kpi-icon-green">💰</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Total Sales</span>
+            <span class="kpi-value" id="kpi-total-sales">$0</span>
+            <span class="kpi-delta delta-up">↑ 18.3% vs last period</span>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-items">
+          <div class="kpi-icon kpi-icon-blue">📦</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Total Items Sold</span>
+            <span class="kpi-value" id="kpi-total-items">0</span>
+            <span class="kpi-delta delta-up">↑ 12.1% vs last period</span>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-avg">
+          <div class="kpi-icon kpi-icon-purple">🛒</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Avg Order Value</span>
+            <span class="kpi-value" id="kpi-avg-sales">$0</span>
+            <span class="kpi-delta delta-up">↑ 5.4% vs last period</span>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-rating">
+          <div class="kpi-icon kpi-icon-orange">⭐</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Avg Rating</span>
+            <span class="kpi-value" id="kpi-avg-rating">0</span>
+            <span class="kpi-delta delta-neutral">→ Stable</span>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-visibility">
+          <div class="kpi-icon kpi-icon-cyan">👁️</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Avg Item Visibility</span>
+            <span class="kpi-value" id="kpi-visibility">0%</span>
+            <span class="kpi-delta delta-down">↓ 2.1% vs last period</span>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-outlets">
+          <div class="kpi-icon kpi-icon-pink">🏪</div>
+          <div class="kpi-body">
+            <span class="kpi-label">Active Outlets</span>
+            <span class="kpi-value" id="kpi-outlet-count">0</span>
+            <span class="kpi-delta delta-up">↑ 3 new this year</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1 -->
+      <div class="charts-row" id="sales">
+        <div class="chart-card chart-wide">
+          <div class="chart-header">
+            <div>
+              <h3>Sales Trend by Year</h3>
+              <p>Outlet establishment year vs total revenue generated</p>
+            </div>
+            <div class="chart-legend">
+              <span class="leg-dot" style="background:#22d3ee"></span> Sales
+              <span class="leg-dot" style="background:#818cf8; margin-left:12px"></span> Items
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="salesTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card" id="ratings">
+          <div class="chart-header">
+            <div>
+              <h3>Rating Distribution</h3>
+              <p>Customer satisfaction breakdown</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="ratingChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="charts-row" id="categories">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Sales by Category</h3>
+              <p>Revenue contribution per item type</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Fat Content Split</h3>
+              <p>Low Fat vs Regular items sold</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="fatChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card" id="outlets">
+          <div class="chart-header">
+            <div>
+              <h3>Outlet Size Performance</h3>
+              <p>Revenue by outlet size tier</p>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="outletSizeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3 -->
+      <div class="charts-row">
+        <div class="chart-card chart-wide">
+          <div class="chart-header">
+            <div>
+              <h3>Outlet Location Performance</h3>
+              <p>Sales &amp; avg rating by Tier 1 / Tier 2 / Tier 3 cities</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="locationChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Top 10 Item Categories</h3>
+              <p>Visibility score by category</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="visibilityChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-card">
+        <div class="chart-header">
+          <div>
+            <h3>Item-Level Data Sample</h3>
+            <p>Cleaned &amp; transformed dataset preview (50 records shown)</p>
+          </div>
+          <div class="table-search-wrap">
+            <input type="text" id="table-search" placeholder="🔍 Search items..." oninput="filterTable(this.value)"/>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="data-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Fat Content</th>
+                <th>MRP (₹)</th>
+                <th>Sales (₹)</th>
+                <th>Rating</th>
+                <th>Visibility</th>
+                <th>Outlet Size</th>
+                <th>Outlet Type</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="dash-footer">
+        <p>📊 Blinkit Data Analysis Dashboard &nbsp;·&nbsp; Built by <strong>Jalla Venkata Sai Ganesh Reddy</strong></p>
+        <p>Data cleaned &amp; transformed using Python &amp; SQL &nbsp;·&nbsp; Visualized with Chart.js</p>
+        <a href="https://ganesh30651.github.io/Portfolio/" target="_blank">← Back to Portfolio</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
